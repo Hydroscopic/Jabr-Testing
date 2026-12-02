@@ -2,9 +2,6 @@
 using System.Collections.Generic;
 
 
-using AVcontrol;
-
-
 
 namespace JabrAPI
 {
@@ -26,8 +23,7 @@ namespace JabrAPI
                     if (complexNoise.Contains(curChar))
                     {
                         if (!ignoringIsActive)
-                            dynamicResult.AddRange(
-                                Utils.Interval(noised, dataStartId, i));
+                            dynamicResult.AddRange(noised[dataStartId..i]);
 
                         ignoringIsActive = !ignoringIsActive;
                         dataStartId = i + 1;
@@ -36,8 +32,7 @@ namespace JabrAPI
                     else if (primaryNoise.Contains(curChar))
                     {
                         if (!ignoringIsActive)
-                            dynamicResult.AddRange(
-                                Utils.Interval(noised, dataStartId, i));
+                            dynamicResult.AddRange(noised[dataStartId..i]);
 
                         dataStartId = i + 1;
                         continue;
@@ -45,8 +40,7 @@ namespace JabrAPI
                 }
 
                 if (!ignoringIsActive)
-                    dynamicResult.AddRange(
-                        Utils.Interval(noised, dataStartId, noised.Length));
+                    dynamicResult.AddRange(noised[dataStartId..noised.Length]);
 
                 return [.. dynamicResult];
             }

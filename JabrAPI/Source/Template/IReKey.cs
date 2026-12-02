@@ -39,7 +39,7 @@ namespace JabrAPI.Template
 
 
         abstract public bool ImportFromBinary(Byte[] data, bool throwExceptions = false);
-        virtual public Byte[] ExportAsBinary => [];
+        abstract public Byte[] ExportAsBinary { get; }
         public bool ImportFromString(string data, string charsetForImport = DEFAULT.KEY_EXPORT_CHARSET, bool throwExceptions = false)
         {
             try

@@ -26,9 +26,9 @@ namespace JabrAPI
                 Byte[] encrypted = new Byte[messageLength * (encodingLength + 1)];
                 Array.Fill(maxPadding, exLogicMap[0]);
 
-                List<Byte> encoding = Numsys.FromDecimalToCustomBigInteger
+                List<Byte> encoding = Numsys.FromDecimalToCustom64
                 (
-                    curFinal / exLength,
+                    (ulong)(curFinal / exLength),
                     exLogicMap,
                     exLength
                 );
@@ -45,9 +45,9 @@ namespace JabrAPI
                     curFinal = buffer + leftover._prevId + allShifts[shIdx];
                     leftover._prevId  = buffer;
 
-                    encoding = Numsys.FromDecimalToCustomBigInteger
+                    encoding = Numsys.FromDecimalToCustom64
                     (
-                        curFinal / exLength,
+                        (ulong)(curFinal / exLength),
                         exLogicMap,
                         exLength
                     );

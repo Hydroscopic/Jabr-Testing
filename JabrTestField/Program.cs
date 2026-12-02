@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Diagnostics;
 using System.Collections.Generic;
+using System.IO;
 
 using static System.Console;
 
@@ -17,6 +18,38 @@ namespace JabrTestField
     {
         static void Main()
         {
+
+            RE5.ReKey abob = new();
+
+            //Byte[] msg = new byte[1000000];
+
+            Write("\n\tReading...");
+
+            Byte[] msg = File.ReadAllBytes("C:\\Users\\egorg\\Desktop\\Payload.bin");
+
+            Write("\n\tReady: ");
+            ReadKey();
+
+            Write($"\n\tStart bytes: {msg.Length / 1000}k");
+
+            Stopwatch timer12 = new();
+            timer12.Start();
+            var encrypted = RE5.EncryptData.Fast(msg, abob);
+
+            timer12.Stop();
+            Write($"\n\tDone! Time: {timer12.ElapsedMilliseconds / 1000.0}, encLength: {encrypted.Length / 1000}k");
+
+            ReadKey();
+
+
+
+
+
+
+
+
+
+
             //RE5.ReKey aob = new(false);
             //Write(aob.ExportAsString());
             //ReadKey();

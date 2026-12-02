@@ -27,11 +27,11 @@ namespace JabrAPI
                 }
 
 
-                Int32 curLength = initialLength, chosenOffset,
+                Int32 curLength = initialLength, wholeNoiseCount,
                       minNoiseCount = noisifier.settings.ForceOptimalEntropy
                         && prevFinalUnnoised >= maxSyntropy ? 1 : 0;
 
-                double overflow = random.NextDouble
+                double noiseCountCarry = random.NextDouble
                 (
                     minNoiseCount,
                     Math.Max
@@ -45,14 +45,14 @@ namespace JabrAPI
                         1
                     )
                 );
-                chosenOffset = (Int32)Math.Floor(overflow);
-                overflow -= chosenOffset;
+                wholeNoiseCount = (Int32)noiseCountCarry;
+                noiseCountCarry -= wholeNoiseCount;
 
-                if (chosenOffset > 0)
+                if (wholeNoiseCount > 0)
                 {
                     prevFinalUnnoised = 1;
-                    WriteNoise(result, ref position, chosenOffset, fakeSelection, noisifier, random);
-                    curLength += chosenOffset;
+                    WriteNoise(result, ref position, wholeNoiseCount, fakeSelection, noisifier, random);
+                    curLength += wholeNoiseCount;
                 }
                 else prevFinalUnnoised += 2;
 
@@ -73,7 +73,7 @@ namespace JabrAPI
                             && prevFinalUnnoised >= maxSyntropy
                             && i < initialLength ? 1 : 0;
 
-                    overflow += random.NextDouble
+                    noiseCountCarry += random.NextDouble
                     (
                         minNoiseCount,
                         Math.Max
@@ -87,14 +87,14 @@ namespace JabrAPI
                             minNoiseCount
                         )
                     );
-                    chosenOffset = (Int32)Math.Floor(overflow);
-                    overflow -= chosenOffset;
+                    wholeNoiseCount = (Int32)noiseCountCarry;
+                    noiseCountCarry -= wholeNoiseCount;
 
-                    if (chosenOffset > 0)
+                    if (wholeNoiseCount > 0)
                     {
                         prevFinalUnnoised = 0;
-                        WriteNoise(result, ref position, chosenOffset, fakeSelection, noisifier, random);
-                        curLength += chosenOffset;
+                        WriteNoise(result, ref position, wholeNoiseCount, fakeSelection, noisifier, random);
+                        curLength += wholeNoiseCount;
                     }
 
                     if (curLength >= maxRoundLength)
