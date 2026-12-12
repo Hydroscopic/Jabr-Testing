@@ -2,7 +2,7 @@
 
 
 
-namespace JabrAPI
+namespace JabrAPI.JabrTypes
 {
     public partial class OutputInterval
     {

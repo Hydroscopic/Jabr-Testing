@@ -5,7 +5,7 @@ using AVcontrol;
 
 
 
-namespace JabrAPI
+namespace JabrAPI.JabrTypes
 {
     public sealed class HT_Alphabet
     {
@@ -34,7 +34,7 @@ namespace JabrAPI
             }
 
             Span<Byte> deck = stackalloc Byte[256];
-            DEFAULT.BYTES.CopyTo(deck);
+            Template.DEFAULT.BYTES.CopyTo(deck);
 
             for (var slot = 0; slot < length; slot++)
             {

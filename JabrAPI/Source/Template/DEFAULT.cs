@@ -2,7 +2,7 @@
 
 
 
-namespace JabrAPI
+namespace JabrAPI.Template
 {
     static public class DEFAULT
     {

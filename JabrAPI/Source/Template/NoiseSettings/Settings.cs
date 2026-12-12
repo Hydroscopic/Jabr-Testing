@@ -1,5 +1,5 @@
 ﻿using JabrAPI.Template;
-
+using JabrAPI.JabrTypes;
 
 
 namespace JabrAPI

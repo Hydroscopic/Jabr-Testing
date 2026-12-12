@@ -24,7 +24,7 @@ namespace JabrAPI
                 if (hardChunkSize < chunkSize) hardChunkSize = chunkSize;
 
 
-                Int32 outputLength = OutputInterval.OutputLength
+                Int32 outputLength = JabrTypes.OutputInterval.OutputLength
                     (
                         initialLength,
                         noisifier.settings.DynamicOutputIntervals,

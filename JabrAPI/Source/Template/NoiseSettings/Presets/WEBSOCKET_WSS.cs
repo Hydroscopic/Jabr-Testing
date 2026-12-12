@@ -1,5 +1,7 @@
-﻿using static JabrAPI.OutputInterval.IntervalFilters.FilterType;
-using static JabrAPI.OutputInterval.IntervalFilters.FilterSelectionState;
+﻿using static JabrAPI.JabrTypes.OutputInterval.IntervalFilters.FilterType;
+using static JabrAPI.JabrTypes.OutputInterval.IntervalFilters.FilterSelectionState;
+
+using JabrAPI.JabrTypes;
 
 
 

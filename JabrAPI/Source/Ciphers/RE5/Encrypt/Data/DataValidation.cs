@@ -8,7 +8,8 @@ namespace JabrAPI
     {
         static public partial class EncryptData
         {
-            static public (Byte[] result, bool didSucceed) Safe(Byte[] message, ReKey reKey, ref EncryptLeftover leftover, bool throwExceptions = false)
+            static public (Byte[] result, bool didSucceed) Safe(Byte[] message, ReKey reKey,
+                ref JabrTypes.EncryptLeftover leftover, bool throwExceptions = false)
             {
                 if (Miscellaneous.IsMessageAndReKeyValid(message, reKey, throwExceptions) &&
                     reKey.IsValid.ForEncryption(message, throwExceptions))
@@ -20,12 +21,13 @@ namespace JabrAPI
             }
             static public (Byte[] result, bool didSucceed) Safe(Byte[] message, ReKey reKey, bool throwExceptions = false)
             {
-                EncryptLeftover leftover = new();
+                JabrTypes.EncryptLeftover leftover = new();
                 return EncryptData.Safe(message, reKey, ref leftover, throwExceptions);
             }
 
 
-            static public (Byte[] result, bool didSucceed) SafeWithNoising(Byte[] message, ReKey reKey, ref EncryptLeftover leftover, bool throwExceptions = false)
+            static public (Byte[] result, bool didSucceed) SafeWithNoising(Byte[] message, ReKey reKey,
+                ref JabrTypes.EncryptLeftover leftover, bool throwExceptions = false)
             {
                 var (result, didSucceed) = EncryptData.Safe(message, reKey, ref leftover, throwExceptions);
                 return !didSucceed ? ([], false) : Noise.AddToData.Safe(result, reKey, throwExceptions);

@@ -7,7 +7,7 @@ using AVcontrol;
 
 
 
-namespace JabrAPI
+namespace JabrAPI.JabrTypes
 {
     public partial class OutputInterval(double probability, Int32 minLength, Int32 maxLength)
     {

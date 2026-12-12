@@ -18,7 +18,8 @@ namespace JabrAPI
                 }
                 return ([], false);
             }
-            static public (Byte[] result, bool didSucceed) Safe(Byte[] encrypted, ReKey reKey, ref DecryptLeftover leftover, bool throwExceptions = false)
+            static public (Byte[] result, bool didSucceed) Safe(Byte[] encrypted, ReKey reKey,
+                ref JabrTypes.DecryptLeftover leftover, bool throwExceptions = false)
             {
                 if (Miscellaneous.IsMessageAndReKeyValid(encrypted, reKey, throwExceptions) &&
                     reKey.IsValid.ForDecryption(encrypted, throwExceptions))
@@ -33,13 +34,14 @@ namespace JabrAPI
 
             static public (Byte[] result, bool didSucceed) SafeWithDeNoising(Byte[] encrypted, ReKey reKey, bool throwExceptions = false)
             {
-                var (denoised, didSucceed) = Noise.RemoveFrom.Data(encrypted, reKey, throwExceptions);
+                var (denoised, didSucceed) = Noise.RemoveFromData.Safe(encrypted, reKey, throwExceptions);
                 return !didSucceed || denoised == null || denoised.Length < 1 ? ([], false)
                     : RE5.DecryptData.Safe(denoised, reKey, throwExceptions);
             }
-            static public (Byte[] result, bool didSucceed) SafeWithDeNoising(Byte[] encrypted, ReKey reKey, ref DecryptLeftover leftover, bool throwExceptions = false)
+            static public (Byte[] result, bool didSucceed) SafeWithDeNoising(Byte[] encrypted, ReKey reKey,
+                ref JabrTypes.DecryptLeftover leftover, bool throwExceptions = false)
             {
-                var (denoised, didSucceed) = Noise.RemoveFrom.Data(encrypted, reKey, ref leftover.ignoringIsActive, throwExceptions);
+                var (denoised, didSucceed) = Noise.RemoveFromData.Safe(encrypted, reKey, ref leftover.ignoringIsActive, throwExceptions);
                 return !didSucceed || denoised == null || denoised.Length < 1 ? ([], false)
                     : RE5.DecryptData.Safe(denoised, reKey, ref leftover, throwExceptions);
             }

@@ -9,7 +9,7 @@ namespace JabrAPI
 {
     static public partial class Noise
     {
-        static internal class Internal
+        static internal partial class Internal
         {
             static internal Int32 AdditionRound(
                 Byte[] message, Byte[] result, Int32 resultOffset,

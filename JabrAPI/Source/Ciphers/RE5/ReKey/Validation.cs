@@ -31,7 +31,7 @@ namespace JabrAPI
                     public bool PrAlphabet(bool throwExceptions = false) => PrALphabet(_thisKey.PrAlphabet, throwExceptions);
                     public bool ExAlphabet(bool throwExceptions = false) => ExAlphabet(_thisKey.ExAlphabet, throwExceptions);
 
-                    static public bool PrALphabet(HT_Alphabet primary, bool throwExceptions = false)
+                    static public bool PrALphabet(JabrTypes.HT_Alphabet primary, bool throwExceptions = false)
                     {
                         Byte[] ww = primary.ExportDirect;  // working with
 
@@ -63,7 +63,7 @@ namespace JabrAPI
 
                         return true;
                     }
-                    static public bool ExAlphabet(HT_Alphabet external, bool throwExceptions = false)
+                    static public bool ExAlphabet(JabrTypes.HT_Alphabet external, bool throwExceptions = false)
                     {
                         Byte[] ww = external.ExportDirect;  // working with
 
@@ -111,7 +111,7 @@ namespace JabrAPI
                 public bool ExAlphabet(Byte[] encrypted, bool throwExceptions = false)
                     => ExAlphabet(encrypted, _thisKey.ExAlphabet, throwExceptions);
 
-                static public bool PrAlphabet(Byte[] message,   HT_Alphabet primary, bool throwExceptions = false)
+                static public bool PrAlphabet(Byte[] message,   JabrTypes.HT_Alphabet primary, bool throwExceptions = false)
                 {
                     if (!ReKeyUtil_PartiallyValid.PrALphabet(primary, throwExceptions)) return false;
 
@@ -130,7 +130,7 @@ namespace JabrAPI
                     }
                     return true;
                 }
-                static public bool ExAlphabet(Byte[] encrypted, HT_Alphabet external, bool throwExceptions = false)
+                static public bool ExAlphabet(Byte[] encrypted, JabrTypes.HT_Alphabet external, bool throwExceptions = false)
                 {
                     if (!ReKeyUtil_PartiallyValid.ExAlphabet(external, throwExceptions)) return false;
 

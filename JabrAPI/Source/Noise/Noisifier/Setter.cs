@@ -7,80 +7,97 @@ using JabrAPI.Template;
 
 namespace JabrAPI
 {
-    public partial class Noisifier
+    public partial class Noise
     {
-        public void CopyFrom(Noisifier otherNoisifier, bool fullCopy = true)
+        public partial class Noisifier
         {
-            _primaryNoise = otherNoisifier.PrimaryNoise;
-            _complexNoise = otherNoisifier.ComplexNoise;
-
-            if (fullCopy)
-                Set.Default
-                (
-                    otherNoisifier.Banned,
-                    otherNoisifier._primaryCount,
-                    otherNoisifier._complexCount
-                );
-        }
-
-
-        public SetHelper Set => _setHelper;
-
-
-        public class SetHelper
-        {
-            private readonly Noisifier _noisifier;
-            private readonly SensetiveSetHelper _sensitiveSetHelper;
-
-            internal SetHelper(Noisifier noisifier)
+            public void CopyFrom(Noisifier otherNoisifier, bool fullCopy = true)
             {
-                _noisifier = noisifier;
-                _sensitiveSetHelper = new(_noisifier);
+                _isExportUpToDate = false;
+                _isNoiseTableUpToDate = false;
+
+                _primaryNoise = otherNoisifier.PrimaryNoise;
+                _complexNoise = otherNoisifier.ComplexNoise;
+
+                if (fullCopy)
+                {
+                    Set.Banned(otherNoisifier.Banned);
+                    Set.NoiseCount
+                    (
+                        otherNoisifier._primaryCount,
+                        otherNoisifier._complexCount
+                    );
+                }
             }
 
 
+            public SetHelper Set => _setHelper;
 
-            public SensetiveSetHelper Sensitive => _sensitiveSetHelper;
 
-            public class SensetiveSetHelper
+            public class SetHelper
             {
                 private readonly Noisifier _noisifier;
-                internal SensetiveSetHelper(Noisifier noisifier) => _noisifier = noisifier;
-                
+                private readonly SensetiveSetHelper _sensitiveSetHelper;
 
-                public void PrimaryNoise(Byte[] primaryNoise) => _noisifier._primaryNoise = primaryNoise;
-                public void ComplexNoise(Byte[] complexNoise) => _noisifier._complexNoise = complexNoise;
-                public bool SafePrimaryNoise(IReKey reKey, Byte[] primaryNoise)
+                internal SetHelper(Noisifier noisifier)
                 {
-                    if (!ValidateHelper.PrimaryForReKey(reKey, primaryNoise)) return false;
-                    _noisifier._primaryNoise = primaryNoise;
-                    return true;
+                    _noisifier = noisifier;
+                    _sensitiveSetHelper = new(_noisifier);
                 }
-                public bool SafeComplexNoise(IReKey reKey, Byte[] complexNoise)
+
+
+
+                public SensetiveSetHelper Sensitive => _sensitiveSetHelper;
+
+                public class SensetiveSetHelper
                 {
-                    if (!ValidateHelper.ComplexForReKey(reKey, complexNoise)) return false;
-                    _noisifier._complexNoise = complexNoise;
-                    return true;
+                    private readonly Noisifier _noisifier;
+                    internal SensetiveSetHelper(Noisifier noisifier) => _noisifier = noisifier;
+
+
+                    public void PrimaryNoise(Byte[] primaryNoise)
+                    {
+                        _noisifier._isExportUpToDate = false;
+                        _noisifier._isNoiseTableUpToDate = false;
+                        _noisifier._primaryNoise = primaryNoise;
+                    }
+                    public void ComplexNoise(Byte[] complexNoise)
+                    {
+                        _noisifier._isExportUpToDate = false;
+                        _noisifier._isNoiseTableUpToDate = false;
+                        _noisifier._complexNoise = complexNoise;
+                    }
+                    public bool SafePrimaryNoise(IReKey reKey, Byte[] primaryNoise)
+                    {
+                        if (!ValidateHelper.PrimaryForReKey(reKey, primaryNoise)) return false;
+                        _noisifier._isExportUpToDate = false;
+                        _noisifier._isNoiseTableUpToDate = false;
+                        _noisifier._primaryNoise = primaryNoise;
+                        return true;
+                    }
+                    public bool SafeComplexNoise(IReKey reKey, Byte[] complexNoise)
+                    {
+                        if (!ValidateHelper.ComplexForReKey(reKey, complexNoise)) return false;
+                        _noisifier._isExportUpToDate = false;
+                        _noisifier._isNoiseTableUpToDate = false;
+                        _noisifier._complexNoise = complexNoise;
+                        return true;
+                    }
                 }
+
+
+
+                public void Banned(Byte[] banned) => _noisifier._banned = banned;
+                public void NoiseCount(Byte primaryCount = 8, Byte complexCount = 16)
+                {
+                    PrimaryNoiseCount(primaryCount);
+                    ComplexNoiseCount(complexCount);
+                }
+
+
+                public void PrimaryNoiseCount(Byte primaryCount = 8)  => _noisifier._primaryCount = primaryCount;
+                public void ComplexNoiseCount(Byte complexCount = 16) => _noisifier._complexCount = complexCount;
             }
-
-
-
-            public void Banned(Byte[] banned) => _noisifier._banned = banned;
-            public void Default(Byte primaryCount = 8, Byte complexCount = 16)
-            {
-                DefaultOnlyPrimary(primaryCount);
-                DefaultOnlyComplex(complexCount);
-            }
-            public void Default(Byte[] banned, Byte primaryCount, Byte complexCount)
-            {
-                Banned(banned);
-                Default(primaryCount, complexCount);
-            }
-
-
-            public void DefaultOnlyPrimary(Byte primaryCount = 8)  => _noisifier._primaryCount = primaryCount;
-            public void DefaultOnlyComplex(Byte complexCount = 16) => _noisifier._complexCount = complexCount;
         }
     }
 }

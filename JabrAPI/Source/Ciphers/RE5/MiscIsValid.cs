@@ -23,7 +23,7 @@ namespace JabrAPI
             }
             return true;
         }
-        static internal bool IsNoisifierValid(Noisifier noisifier, bool throwExceptions = false)
+        static internal bool IsNoisifierValid(Noise.Noisifier noisifier, bool throwExceptions = false)
         {
             if (noisifier == null)
             {
@@ -54,7 +54,7 @@ namespace JabrAPI
 
 
         static internal bool IsMessageAndNoisifierValid(
-            Byte[] message, Noisifier noisifier, bool throwExceptions = false)
+            Byte[] message, Noise.Noisifier noisifier, bool throwExceptions = false)
         {
             bool isValid = IsMessageValid(message, throwExceptions);
             if (isValid) isValid = IsNoisifierValid(noisifier, throwExceptions);

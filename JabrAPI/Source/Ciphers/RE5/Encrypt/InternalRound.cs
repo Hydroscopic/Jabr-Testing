@@ -14,7 +14,7 @@ namespace JabrAPI
         {
             static internal Byte[] EncryptionRound(
                 Byte[] message, Byte[] prLogicMap, Byte[] exLogicMap, Byte[] allShifts, Byte[] maxPadding,
-                Int32 exLength, Int32 encodingLength, ref EncryptLeftover leftover)
+                Int32 exLength, Int32 encodingLength, ref JabrTypes.EncryptLeftover leftover)
             {
                 Int32 messageLength = message.Length, shCount = allShifts.Length,
                     shIdx = leftover._shiftStartId, buffer = prLogicMap[message[0]], offset = 1,

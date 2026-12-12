@@ -29,7 +29,7 @@ namespace JabrAPI
                     encrypted, prLogicMap, exLogicMap, allShifts,
                     exLength, maxEncodingLength, encrypted.Length / maxEncodingLength);
             }
-            static public Byte[] Fast(Byte[] encrypted, ReKey reKey, ref DecryptLeftover leftover)
+            static public Byte[] Fast(Byte[] encrypted, ReKey reKey, ref JabrTypes.DecryptLeftover leftover)
             {
                 Byte[] prLogicMap = reKey.PrAlphabet.ExportDirect, allShifts = reKey.Shifts,
                        exLogicMap = reKey.ExAlphabet.ExportReverse, combined;
@@ -89,12 +89,12 @@ namespace JabrAPI
 
             static public Byte[] FastWithDeNoising(Byte[] encrypted, ReKey reKey)
             {
-                Byte[] denoised = Noise.RemoveFrom.FastData(encrypted, reKey.Noisifier);
+                Byte[] denoised = Noise.RemoveFromData.Fast(encrypted, reKey.Noisifier);
                 return denoised == null || denoised.Length < 1 ? [] : RE5.DecryptData.Fast(denoised, reKey);
             }
-            static public Byte[] FastWithDeNoising(Byte[] encrypted, ReKey reKey, ref DecryptLeftover leftover)
+            static public Byte[] FastWithDeNoising(Byte[] encrypted, ReKey reKey, ref JabrTypes.DecryptLeftover leftover)
             {
-                Byte[] denoised = Noise.RemoveFrom.FastData(encrypted, reKey.Noisifier, ref leftover.ignoringIsActive);
+                Byte[] denoised = Noise.RemoveFromData.Fast(encrypted, reKey.Noisifier, ref leftover.ignoringIsActive);
                 return denoised == null || denoised.Length < 1 ? [] : RE5.DecryptData.Fast(denoised, reKey, ref leftover);
             }
         }

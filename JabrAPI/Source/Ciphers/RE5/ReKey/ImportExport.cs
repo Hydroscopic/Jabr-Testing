@@ -200,7 +200,7 @@ namespace JabrAPI
 
                 return
                 [
-                    .. _noisifier.ExportAsBinary(),
+                    .. _noisifier.ExportAsBinary,
 
                     (Byte)(PrLength - 1),
                     .. PrAlphabet.ExportDirect,

@@ -102,7 +102,7 @@ namespace JabrAPI
             static public string FastWithDeNoising(string absoluteInputDirectory, string fileName,
                     string absoluteOutputDirectory, ReKey reKey, bool deleteTempFileAfterUse = true)
             {
-                string denoisedFileName = Noise.RemoveFrom.FastFile(absoluteInputDirectory, fileName, absoluteOutputDirectory, reKey.Noisifier);
+                string denoisedFileName = Noise.RemoveFromFile.Fast(absoluteInputDirectory, fileName, absoluteOutputDirectory, reKey.Noisifier);
                 string resultFileName   = RE5.DecryptFile.Fast(absoluteOutputDirectory, denoisedFileName, absoluteOutputDirectory, reKey);
                 if (deleteTempFileAfterUse) System.IO.File.Delete(System.IO.Path.Combine(absoluteOutputDirectory, denoisedFileName));
                 return resultFileName;

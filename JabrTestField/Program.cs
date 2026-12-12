@@ -19,27 +19,27 @@ namespace JabrTestField
         static void Main()
         {
 
-            RE5.ReKey abob = new();
+            //RE5.ReKey abob = new();
 
             //Byte[] msg = new byte[1000000];
 
-            Write("\n\tReading...");
+            //Write("\n\tReading...");
 
-            Byte[] msg = File.ReadAllBytes("C:\\Users\\egorg\\Desktop\\Payload.bin");
+            //Byte[] msg = File.ReadAllBytes("C:\\Users\\egorg\\Desktop\\Payload.bin");
 
-            Write("\n\tReady: ");
-            ReadKey();
+            //Write("\n\tReady: ");
+            //ReadKey();
 
-            Write($"\n\tStart bytes: {msg.Length / 1000}k");
+            //Write($"\n\tStart bytes: {msg.Length / 1000}k");
 
-            Stopwatch timer12 = new();
-            timer12.Start();
-            var encrypted = RE5.EncryptData.Fast(msg, abob);
+            //Stopwatch timer12 = new();
+            //timer12.Start();
+            //var encrypted = RE5.EncryptData.Fast(msg, abob);
 
-            timer12.Stop();
-            Write($"\n\tDone! Time: {timer12.ElapsedMilliseconds / 1000.0}, encLength: {encrypted.Length / 1000}k");
+            //timer12.Stop();
+            //Write($"\n\tDone! Time: {timer12.ElapsedMilliseconds / 1000.0}, encLength: {encrypted.Length / 1000}k");
 
-            ReadKey();
+            //ReadKey();
 
 
 
@@ -154,12 +154,12 @@ namespace JabrTestField
             //ReadKey();
 
 
-
+            
 
 
             SecureRandom random = new(128);
             RE5.ReKey binKey = new(true);
-            binKey.Noisifier.settings.InitFromPreset(MasqueradePreset.HTTP_2_gRPC);
+            binKey.Noisifier.settings.InitFromPreset(JabrAPI.JabrTypes.MasqueradePreset.HTTP_2_gRPC);
             string aboba = "aboba baobab";
             Byte[] lolinit = [0, 1, 2, 3, 3, 3, 2, 1, 0];
 
@@ -217,13 +217,11 @@ namespace JabrTestField
             //binKey.Noisifier.settings.DynamicOutputIntervals
             //    = Noise.SettingsAutoPresets.DynamicOutputIntervals(MasqueradePreset.HTTPS_DNS);
             //ReadKey();
-
-
             
 
             Int32 maxNonEntropy = 0;
             //binKey.Set.ExLength(9);
-            for (var i = 0; i < 1_0; i++)
+            for (var i = 0; i < 1_00; i++)
             {
                 //Write("\n\n\tExAlphabet: ");
                 //foreach (var b in binKey.PrAlphabet.ExportDirect) Write(b + " ");
@@ -238,7 +236,7 @@ namespace JabrTestField
                 Write("\n\tAdding noise to data..");
 
                 Byte[] binoised     = Noise.AddToData.Safe(bincrypted, binKey, true).result;
-                Byte[] bindenoised  = Noise.RemoveFrom.Data(binoised, binKey, true).result;
+                Byte[] bindenoised  = Noise.RemoveFromData.Safe(binoised, binKey, true).result;
                 Byte[] bindecrypted = RE5.DecryptData.Safe(bindenoised, binKey, true).result;
 
                 Write("\n\tNoised:  ");

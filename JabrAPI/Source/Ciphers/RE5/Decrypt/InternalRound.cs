@@ -68,6 +68,8 @@ namespace JabrAPI
                 Int32 shIdx = shiftStartId;
                 Int32 encCurId = 0;
 
+                if (encrypted.Length < maxEncodingLength) return 0;
+
                 Int32 parsedEncoding = (Int32)Numsys.FastToDecimalFromCustom64
                     (
                         encrypted.AsSpan()[1..maxEncodingLength],
@@ -88,6 +90,8 @@ namespace JabrAPI
                 {
                     encCurId += maxEncodingLength;
                     if (++shIdx == shCount) shIdx = 0;
+
+                    if (encrypted.Length < encCurId + maxEncodingLength) return 0;
 
                     parsedEncoding = (Int32)Numsys.FastToDecimalFromCustom64
                         (

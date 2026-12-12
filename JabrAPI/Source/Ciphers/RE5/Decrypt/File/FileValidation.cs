@@ -8,7 +8,7 @@ namespace JabrAPI
     {
         static public partial class DecryptFile
         {
-            static public (string resultFileName, bool didSucceed) WithValidation(string absoluteInputDirectory, string fileName,
+            static public (string resultFileName, bool didSucceed) Safe(string absoluteInputDirectory, string fileName,
                 string absoluteOutputDirectory, ReKey reKey, bool throwExceptions = false)
             {
                 if (Miscellaneous.IsReKeyValid(reKey, throwExceptions) &&
@@ -25,14 +25,14 @@ namespace JabrAPI
 
 
 
-            static public (string resultFileName, bool didSucceed) WithValidationAndDeNoising(string absoluteInputDirectory, string fileName,
+            static public (string resultFileName, bool didSucceed) SafeWithDeNoising(string absoluteInputDirectory, string fileName,
                     string absoluteOutputDirectory, ReKey reKey, bool deleteTempFileAfterUse = true, bool throwExceptions = false)
             {
-                bool didSucceed = Noise.RemoveFrom.File(absoluteInputDirectory, fileName,
+                bool didSucceed = Noise.RemoveFromFile.Safe(absoluteInputDirectory, fileName,
                     absoluteOutputDirectory, reKey, throwExceptions);
 
                 if (!didSucceed) return ("", false);
-                return DecryptFile.WithValidation(absoluteInputDirectory, fileName,
+                return DecryptFile.Safe(absoluteInputDirectory, fileName,
                             absoluteOutputDirectory, reKey, throwExceptions);
             }
         }

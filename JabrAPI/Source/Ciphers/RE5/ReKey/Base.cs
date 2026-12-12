@@ -15,9 +15,9 @@ namespace JabrAPI
             static private readonly Byte DEFAULT_EX_ALPHABET_LENGTH = 15;
 
 
-            public readonly HT_Alphabet PrAlphabet = new();
-            public readonly HT_Alphabet ExAlphabet = new();
-            override internal HT_Alphabet FinalAlphabet => ExAlphabet;
+            public readonly JabrTypes.HT_Alphabet PrAlphabet = new();
+            public readonly JabrTypes.HT_Alphabet ExAlphabet = new();
+            override internal JabrTypes.HT_Alphabet FinalAlphabet => ExAlphabet;
 
             public Int32 PrLength => PrAlphabet == null ? -1 : PrAlphabet.Length;
             public Int32 ExLength => ExAlphabet == null ? -1 : ExAlphabet.Length;

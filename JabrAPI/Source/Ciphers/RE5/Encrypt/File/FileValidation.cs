@@ -8,7 +8,7 @@ namespace JabrAPI
     {
         static public partial class EncryptFile
         {
-            static public bool WithValidation(string absoluteInputDirectory, string fileName,
+            static public bool Safe(string absoluteInputDirectory, string fileName,
                 string absoluteOutputDirectory, ReKey reKey, ref Int32 prevId, bool throwExceptions = false)
             {
                 if (Miscellaneous.IsReKeyValid(reKey, throwExceptions) &&
@@ -24,11 +24,24 @@ namespace JabrAPI
                 return false;
             }
 
-            static public bool WithValidation(string absoluteInputDirectory, string fileName,
+            static public bool Safe(string absoluteInputDirectory, string fileName,
                 string absoluteOutputDirectory, ReKey reKey, bool throwExceptions = false)
             {
                 Int32 prevId = 0;
-                return WithValidation(absoluteInputDirectory, fileName, absoluteOutputDirectory, reKey, ref prevId, throwExceptions);
+                return Safe(absoluteInputDirectory, fileName, absoluteOutputDirectory, reKey, ref prevId, throwExceptions);
+            }
+
+
+
+            static public string SafeWithNoising(string absoluteInputDirectory, string fileName,
+                string absoluteOutputDirectory, ReKey reKey, ref Int32 prevId, bool deleteTempFileAfterUse = true)
+            {
+                return "";
+            }
+            static public string SafeWithNoising(string absoluteInputDirectory, string fileName,
+                string absoluteOutputDirectory, ReKey reKey, bool deleteTempFileAfterUse = true)
+            {
+                return "";
             }
         }
     }

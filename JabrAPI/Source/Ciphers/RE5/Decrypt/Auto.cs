@@ -1,0 +1,65 @@
+﻿using System;
+
+
+
+namespace JabrAPI
+{
+    static public partial class RE5
+    {
+        public enum DataDecryptionMode
+        {
+            FAST,
+            WITH_VALIDATION,
+            FAST_WITH_DENOISING,
+            WITH_VALIDATION_AND_DENOISING,
+        }
+
+
+
+        static public partial class DecryptData
+        {
+            static public (Byte[] result, bool didSucceed) Auto(
+                DataDecryptionMode mode, Byte[] encrypted, ReKey reKey, bool throwExceptions = false)
+            {
+                return mode switch
+                {
+                    DataDecryptionMode.FAST
+                        => (RE5.DecryptData.Fast(encrypted, reKey), true),
+                    DataDecryptionMode.WITH_VALIDATION
+                        => RE5.DecryptData.Safe(encrypted, reKey, throwExceptions),
+
+                    DataDecryptionMode.FAST_WITH_DENOISING
+                        => (RE5.DecryptData.FastWithDeNoising(encrypted, reKey), true),
+                    DataDecryptionMode.WITH_VALIDATION_AND_DENOISING
+                        => RE5.DecryptData.SafeWithDeNoising(encrypted, reKey, throwExceptions),
+
+                    _ => ([], false)
+                };
+            }
+        }
+        static public partial class DecryptFile
+        {
+            static public void Auto(DataDecryptionMode mode, string absoluteInputDirectory, string fileName,
+                string absoluteOutputDirectory, ReKey reKey, bool throwExceptions = false, bool deleteTempFileAfterUse = true)
+            {
+                switch (mode)
+                {
+                    case DataDecryptionMode.FAST:
+                        RE5.DecryptFile.Fast(absoluteInputDirectory, fileName,
+                        absoluteOutputDirectory, reKey); break;
+                    case DataDecryptionMode.WITH_VALIDATION:
+                        RE5.DecryptFile.Safe(absoluteInputDirectory, fileName,
+                        absoluteOutputDirectory, reKey, throwExceptions); break;
+
+                    case DataDecryptionMode.FAST_WITH_DENOISING:
+                        RE5.DecryptFile.FastWithDeNoising(absoluteInputDirectory, fileName,
+                        absoluteOutputDirectory, reKey); break;
+                    case DataDecryptionMode.WITH_VALIDATION_AND_DENOISING:
+                        RE5.DecryptFile.SafeWithDeNoising(absoluteInputDirectory, fileName, absoluteOutputDirectory, reKey, throwExceptions);
+                        break;
+                    default: break;
+                };
+            }
+        }
+    }
+}

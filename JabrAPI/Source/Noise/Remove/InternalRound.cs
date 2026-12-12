@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 
 
@@ -7,42 +6,32 @@ namespace JabrAPI
 {
     static public partial class Noise
     {
-        static public partial class RemoveFrom
+        static internal partial class Internal
         {
-            static private Byte[] RemovalRound(
-                Byte[] noised, ref bool ignoringIsActive,
-                Byte[] primaryNoise, Byte[] complexNoise)
+            static internal Byte[] RemovalRound(
+                Byte[] noised, ref bool ignoringIsActive, JabrTypes.NoiseType[] noiseType)
             {
-                Int32 dataStartId = 0;
-                List<Byte> dynamicResult = new(noised.Length);
+                Byte[] result = new Byte[noised.Length];
+                Int32 writtenCount = 0;
 
                 for (var i = 0; i < noised.Length; i++)
                 {
                     var curChar = noised[i];
 
-                    if (complexNoise.Contains(curChar))
+                    switch (noiseType[curChar])
                     {
-                        if (!ignoringIsActive)
-                            dynamicResult.AddRange(noised[dataStartId..i]);
-
-                        ignoringIsActive = !ignoringIsActive;
-                        dataStartId = i + 1;
-                        continue;
-                    }
-                    else if (primaryNoise.Contains(curChar))
-                    {
-                        if (!ignoringIsActive)
-                            dynamicResult.AddRange(noised[dataStartId..i]);
-
-                        dataStartId = i + 1;
-                        continue;
+                        case JabrTypes.NoiseType.UNNOISED:
+                            if (!ignoringIsActive) result[writtenCount++] = curChar;
+                            break;
+                        case JabrTypes.NoiseType.COMPLEX_NOISE:
+                            ignoringIsActive = !ignoringIsActive;
+                            break;
+                        //  Primary noised is ignored completely
                     }
                 }
 
-                if (!ignoringIsActive)
-                    dynamicResult.AddRange(noised[dataStartId..noised.Length]);
-
-                return [.. dynamicResult];
+                return writtenCount == result.Length ? result
+                     : writtenCount == 0 ? [] : result[..writtenCount];
             }
         }
     }

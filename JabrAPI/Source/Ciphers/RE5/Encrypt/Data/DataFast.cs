@@ -12,7 +12,7 @@ namespace JabrAPI
     {
         static public partial class EncryptData
         {
-            static public Byte[] Fast(Byte[] message, ReKey reKey, ref EncryptLeftover leftover)
+            static public Byte[] Fast(Byte[] message, ReKey reKey, ref JabrTypes.EncryptLeftover leftover)
             {
                 Byte[] prLogicMap = reKey.PrAlphabet.ExportReverse, allShifts = reKey.Shifts,
                        exLogicMap = reKey.ExAlphabet.ExportDirect;
@@ -31,13 +31,13 @@ namespace JabrAPI
             }
             static public Byte[] Fast(Byte[] message, ReKey reKey)
             {
-                EncryptLeftover leftover = new();
+                JabrTypes.EncryptLeftover leftover = new();
                 return Fast(message, reKey, ref leftover);
             }
 
 
 
-            static public Byte[] FastWithNoising(Byte[] message, ReKey reKey, ref EncryptLeftover prevId)
+            static public Byte[] FastWithNoising(Byte[] message, ReKey reKey, ref JabrTypes.EncryptLeftover prevId)
             {
                 Byte[] result = RE5.EncryptData.Fast(message, reKey, ref prevId);
                 return result == null || result.Length < 1 ? []

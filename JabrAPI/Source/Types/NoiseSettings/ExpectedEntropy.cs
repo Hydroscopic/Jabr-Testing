@@ -1,4 +1,4 @@
-﻿namespace JabrAPI
+﻿namespace JabrAPI.JabrTypes
 {
     public enum ExpectedEntropy
     {
